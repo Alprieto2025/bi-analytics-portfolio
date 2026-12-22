@@ -94,7 +94,7 @@ Brecha Art =
 ## 5. Impacto
 
 - **Trazabilidad analítica** del proceso por artículo, auxiliar y turno, donde antes no había registro.
-- **Línea base de productividad revisada:** la dirección asumía un rendimiento de 600 unidades por auxiliar por hora; la medición real, con tiempos efectivos sin traslape, evidenció una capacidad de hasta 1.300 unidades por hora, más del doble de lo asumido.
+- **Línea base de productividad revisada:** la dirección asumía un rendimiento de 600 unidades por auxiliar por hora; la medición real, con tiempos efectivos sin traslape evidenció rendimientos de entre 1.100 y 2.000 unidades por hora, más del doble de lo asumido.
 - **Corrección del traslape de tiempos:** en un caso de auditoría, las horas de un auxiliar pasaron de 7,9 h a 4,5 h, con una actualización estable de aproximadamente 1 minuto.
 - **Automatización del histórico:** un flujo exporta cada semana en unos 40 segundos y sobrescribe sin errores.
 - **Hallazgo de gobierno de datos:** la comparación entre lo parametrizado y lo procesado evidenció que el maestro de artículos no reflejaba la operación real. Medir la brecha a nivel de orden, y no por resta de totales, cambió la magnitud del faltante y mejoró la calidad de la decisión.
