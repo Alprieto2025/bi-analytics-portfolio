@@ -57,10 +57,11 @@ Decisiones de diseño:
 
 ## 6. Impacto
 
-- Registro en tiempo real del proceso, antes inexistente.
-- Datos con menos errores gracias a las validaciones en origen.
-- Indicadores del turno visibles para el coordinador dentro de la misma app.
-- Base de datos que habilitó la analítica y la revisión de la línea base de productividad.
+- **Registro en tiempo real** del proceso, antes inexistente: en un turno de mañana de referencia, la app consolidó 271 artículos y 71.202 unidades procesadas por 11 auxiliares activos.
+- **Indicador de unidades por hora por auxiliar:** el ranking del turno mostró rendimientos promedio de entre 1.108 y 1.985 unidades por hora entre los seis primeros auxiliares, sobre jornadas efectivas de 5,3 a 5,7 horas.
+- **Visibilidad inmediata para el coordinador:** artículos, unidades, auxiliares activos y ranking por turno, sin esperar un informe posterior.
+- **Datos con menos errores** gracias a las validaciones en origen (registro único por artículo, campos obligatorios, corrección controlada).
+- **Base de datos que habilitó la analítica** y la revisión de la línea base de productividad documentada en [`01-proceso-detrach`](../01-proceso-detrach).
 
 ## 7. Confidencialidad
 
