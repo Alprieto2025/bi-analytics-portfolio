@@ -91,15 +91,6 @@ Brecha Art =
 [Total Art Procesados] - [Total Art Parametrizados]
 ```
 
-**DAX: indicador histórico con línea promedio**
-```dax
-Efectividad Historica =
-DIVIDE ( SUM ( Hist[Lineas Completadas] ), SUM ( Hist[Lineas Incorporadas] ) )
-
-Linea Promedio =
-CALCULATE ( [Efectividad Historica], ALLSELECTED () )
-```
-
 **Power Apps: usuarios activos por turno**
 ```
 CountRows(Distinct(colTurno; Usuario))
