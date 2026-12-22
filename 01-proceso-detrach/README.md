@@ -58,7 +58,53 @@ Decisiones de diseño:
 
 Las dimensiones filtran ambas tablas de hechos, lo que permite comparar lo ordenado con lo procesado bajo los mismos filtros (mes, semana, fecha, coordinador, artículo, presentación, área).
 
-## 4. Impacto
+## 4. Código clave
+
+**Power Query (M): conversión de zona horaria (ilustrativo)**
+```m
+// Los CSV guardan la hora en UTC; se convierte una sola vez a hora local (UTC-5)
+Convertido = Table.TransformColumns(
+    Origen,
+    {{"FechaHora_Entrega", each _ - #duration(0, 5, 0, 0), type datetime},
+     {"FechaHoraFinal",    each _ - #duration(0, 5, 0, 0), type datetime}}
+)
+```
+
+**Power Query (M): normalización de registros incompletos (ilustrativo)**
+```m
+// Se rotulan como "Sin dato" los valores no diligenciados, comparando por contenido
+SinDato = Table.TransformColumns(
+    Convertido,
+    {{"Usuario", each if Text.Contains(_, "no encontrado") then "Sin dato" else _, type text}}
+)
+```
+
+**Power Query (M): traslape de tiempos**
+Cuando un auxiliar recibe varias LPN y las cierra juntas, se agrupan por auxiliar y se calculan los **minutos efectivos** sin doble conteo, usando `Table.Buffer` antes de `Table.Group` para mantener el orden y un refresco estable.
+
+**DAX: demanda parametrizada y brecha**
+```dax
+Uds Ordenadas (parametrizadas) =
+CALCULATE ( [Total Uds Ordenes], Ordenes_Reposicion[Match Maestro] = "Detrach" )
+
+Brecha Art =
+[Total Art Procesados] - [Total Art Parametrizados]
+```
+
+**DAX: indicador histórico con línea promedio**
+```dax
+Efectividad Historica =
+DIVIDE ( SUM ( Hist[Lineas Completadas] ), SUM ( Hist[Lineas Incorporadas] ) )
+
+Linea Promedio =
+CALCULATE ( [Efectividad Historica], ALLSELECTED () )
+```
+
+**Power Apps: usuarios activos por turno**
+```
+CountRows(Distinct(colTurno; Usuario))
+```
+## 5. Impacto
 
 - **Trazabilidad completa** del proceso por LPN, auxiliar y turno, donde antes no había registro.
 - **Corrección del traslape de tiempos:** en un caso de auditoría, las horas de un auxiliar pasaron de 7,9 h a 4,5 h, con una actualización estable de aproximadamente 1 minuto.
@@ -66,12 +112,12 @@ Las dimensiones filtran ambas tablas de hechos, lo que permite comparar lo orden
 - **Hallazgo de gobierno de datos:** la comparación entre lo parametrizado y lo procesado evidenció que el maestro de artículos no reflejaba la operación real. Medir la brecha a nivel de orden, y no por resta de totales, cambió la magnitud del faltante, lo que mejoró la calidad de la decisión.
 - **Dashboard de productividad por persona:** concentración de la producción, promedios por persona-día y notas dinámicas generadas con DAX, listas para presentar a la dirección.
 
-## 5. Lecciones aprendidas
+## 6. Lecciones aprendidas
 
 - Separar la captura (app y lista) del análisis (CSV e histórico) elimina cuellos de botella y deuda técnica.
 - Definir un contrato de columnas y de zona horaria en el origen evita errores difíciles de rastrear.
 - Contrastar demanda y ejecución al mismo nivel de granularidad (orden/LPN) evita conclusiones sesgadas.
 
-## 6. Confidencialidad
+## 7. Confidencialidad
 
 Los datos, nombres de personas, códigos internos y de la organización fueron omitidos o generalizados. Este repositorio documenta la arquitectura y las técnicas, no información operativa real.
